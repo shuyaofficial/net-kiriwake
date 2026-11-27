@@ -13,11 +13,11 @@
 ## 試す（架空の資料つき）
 
 ```bash
-uvx --from . kiriwake demo     # このフォルダから、コマンドで1回
-uvx --from . kiriwake serve    # 画面（http://127.0.0.1:8986/?demo=1 が開く）
+uvx --from git+https://github.com/shuyaofficial/net-kiriwake kiriwake demo     # コマンドで1回
+uvx --from git+https://github.com/shuyaofficial/net-kiriwake kiriwake serve    # 画面（http://127.0.0.1:8986/?demo=1 が開く）
 ```
 
-依存ライブラリは0（Python 3.9 以上の標準ライブラリだけ）。`uv` が無ければ `python3 -m kiriwake.cli demo` でも動きます。
+依存ライブラリは0（Python 3.9 以上の標準ライブラリだけ）。取ってきたフォルダの中なら `uvx --from . kiriwake demo`、`uv` が無ければ `python3 -m kiriwake.cli demo` でも動きます。
 
 自分の資料で使う:
 
@@ -79,7 +79,7 @@ python3 -m unittest discover -s tests                # テスト
 ## MCP（Claude Code・Codex から呼ぶ）
 
 ```bash
-claude mcp add kiriwake -- uvx --from <このフォルダ> kiriwake mcp
+claude mcp add kiriwake -- uvx --from git+https://github.com/shuyaofficial/net-kiriwake kiriwake mcp
 ```
 
 道具は `triage_network_issue`（症状と資料のフォルダ）。判断の係は `off` か `local` だけを選べます。
