@@ -1,0 +1,36 @@
+{
+  "fault": "trunk_vlan",
+  "with_design": true,
+  "with_configs": true,
+  "layout": "one_md",
+  "columns": {
+    "device": "装置",
+    "ifname": "IF名",
+    "peer": "接続先",
+    "mode": "種別",
+    "vlan": "VLAN ID",
+    "memo": "メモ",
+    "sname": "用途",
+    "net": "サブネット",
+    "gw": "GW",
+    "host": "ホスト",
+    "ip": "IP"
+  },
+  "port_style": "g",
+  "id": "case07_trunk_vlan",
+  "symptom": "soumu-pc-01 と soumu-pc-02 がどちらもつながらない。kikaku11 は平気。",
+  "expect": {
+    "device": [
+      "hrs-core-01",
+      "hrs-acc-01"
+    ],
+    "layer": [
+      2
+    ],
+    "ifname": [
+      "gi1/1",
+      "gi0/24"
+    ]
+  },
+  "site": "hrs"
+}

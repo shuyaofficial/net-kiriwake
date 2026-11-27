@@ -1,0 +1,35 @@
+{
+  "fault": "moved_design_only",
+  "with_design": true,
+  "with_configs": false,
+  "layout": "md_split",
+  "columns": {
+    "device": "収容機器",
+    "ifname": "ポート番号",
+    "peer": "接続先",
+    "mode": "タイプ",
+    "vlan": "VLAN ID",
+    "memo": "備考",
+    "sname": "用途",
+    "net": "サブネット",
+    "gw": "GW",
+    "host": "端末",
+    "ip": "アドレス"
+  },
+  "port_style": "gi",
+  "id": "case05_moved_design_only",
+  "symptom": "jinji-pc-01 だけ、席を移してからつながらない。jinji-pc-02 は平気。",
+  "expect": {
+    "device": [
+      "ngo-acc-01"
+    ],
+    "layer": [
+      1,
+      2
+    ],
+    "ifname": [
+      "gi0/1"
+    ]
+  },
+  "site": "ngo"
+}

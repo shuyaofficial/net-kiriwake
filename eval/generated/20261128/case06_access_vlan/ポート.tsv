@@ -1,0 +1,9 @@
+ホスト名	IF名	つなぐ相手	ポート区分	VLAN-No	用途
+mts-acc-01	G0/1	kikaku-pc-01	AC	230	企画
+mts-acc-01	G0/2	kikaku-pc-02	アクセス	230	企画
+mts-acc-01	G0/24	mts-core-01 G1/1	TR	230,999	上り
+mts-core-01	G1/1	mts-acc-01 G0/24	trunk	230,999	下り
+mts-acc-02	G0/1	eigyo11	access	181	営業
+mts-acc-02	G0/2	eigyo12	アクセス	181	営業
+mts-acc-02	G0/24	mts-core-01 G1/2	TR	181,999	上り
+mts-core-01	G1/2	mts-acc-02 G0/24	trunk	181,999	下り

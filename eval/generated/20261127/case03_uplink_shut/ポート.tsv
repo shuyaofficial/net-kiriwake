@@ -1,0 +1,9 @@
+SW名	ポート	接続端末	ポート区分	VLAN	用途
+mts-acc-01	Gig0/1	pc-kikaku-01	アクセス	280	企画
+mts-acc-01	Gig0/2	pc-kikaku-02	AC	280	企画
+mts-acc-01	Gig0/24	mts-core-01 Gig1/1	トランク	trunk(280・999)	上り
+mts-core-01	Gig1/1	mts-acc-01 Gig0/24	trunk	trunk(280・999)	下り
+mts-acc-02	Gig0/1	jinji-pc-11	access	211	人事
+mts-acc-02	Gig0/2	jinji-pc-12	access	211	人事
+mts-acc-02	Gig0/24	mts-core-01 Gig1/2	トランク	trunk(211・999)	上り
+mts-core-01	Gig1/2	mts-acc-02 Gig0/24	trunk	trunk(211・999)	下り

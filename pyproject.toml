@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "net-kiriwake"
+version = "0.1.0"
+description = "ネットワーク障害の切り分け: 症状と設計資料（Excel・CSV・Markdown・設定・構成図）から『まず何を調べるか・なぜか・次に何を聞くか』を返す。手元だけで動く。"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+kiriwake = "kiriwake.cli:main"
+net-kiriwake = "kiriwake.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["kiriwake*"]
+
+[tool.setuptools.package-data]
+kiriwake = ["web/*", "samples/demo-campus/*", "samples/demo-campus/configs/*"]

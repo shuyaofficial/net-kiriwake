@@ -1,0 +1,35 @@
+{
+  "fault": "moved_design_only",
+  "with_design": true,
+  "with_configs": false,
+  "layout": "tsv_split",
+  "columns": {
+    "device": "SW名",
+    "ifname": "IF",
+    "peer": "接続先",
+    "mode": "タイプ",
+    "vlan": "VLAN-No",
+    "memo": "用途",
+    "sname": "名前",
+    "net": "NW",
+    "gw": "デフォルトGW",
+    "host": "PC名",
+    "ip": "アドレス"
+  },
+  "port_style": "full",
+  "id": "case11_moved_design_only",
+  "symptom": "keiri01 だけ、席を移してからつながらない。keiri02 は平気。",
+  "expect": {
+    "device": [
+      "fuk-acc-01"
+    ],
+    "layer": [
+      1,
+      2
+    ],
+    "ifname": [
+      "gi0/1"
+    ]
+  },
+  "site": "fuk"
+}

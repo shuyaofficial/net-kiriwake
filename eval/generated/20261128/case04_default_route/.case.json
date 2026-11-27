@@ -1,0 +1,32 @@
+{
+  "fault": "default_route",
+  "with_design": true,
+  "with_configs": true,
+  "layout": "md_split",
+  "columns": {
+    "device": "装置",
+    "ifname": "IF名",
+    "peer": "接続先",
+    "mode": "モード",
+    "vlan": "VLAN",
+    "memo": "備考",
+    "sname": "区分",
+    "net": "ネットワーク",
+    "gw": "GW",
+    "host": "ホスト",
+    "ip": "IP"
+  },
+  "port_style": "gig",
+  "id": "case04_default_route",
+  "symptom": "社内どうしは通るが、全員インターネットに出られない。",
+  "expect": {
+    "device": [
+      "mts-core-01"
+    ],
+    "layer": [
+      3
+    ],
+    "ifname": []
+  },
+  "site": "mts"
+}

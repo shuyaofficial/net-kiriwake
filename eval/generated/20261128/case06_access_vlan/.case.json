@@ -1,0 +1,34 @@
+{
+  "fault": "access_vlan",
+  "with_design": true,
+  "with_configs": true,
+  "layout": "tsv_split",
+  "columns": {
+    "device": "ホスト名",
+    "ifname": "IF名",
+    "peer": "つなぐ相手",
+    "mode": "ポート区分",
+    "vlan": "VLAN-No",
+    "memo": "用途",
+    "sname": "部署",
+    "net": "セグメント",
+    "gw": "ゲートウェイ",
+    "host": "端末名",
+    "ip": "アドレス"
+  },
+  "port_style": "g",
+  "id": "case06_access_vlan",
+  "symptom": "kikaku-pc-01 だけつながらない。kikaku-pc-02 は平気。",
+  "expect": {
+    "device": [
+      "mts-acc-01"
+    ],
+    "layer": [
+      2
+    ],
+    "ifname": [
+      "gi0/1"
+    ]
+  },
+  "site": "mts"
+}

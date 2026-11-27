@@ -1,0 +1,19 @@
+hostname osk-acc-b
+!
+interface FastEthernet0/3
+ description keiri-pc-03
+ shutdown
+ switchport mode access
+ switchport access vlan 120
+!
+interface FastEthernet0/4
+ description keiri-pc-04
+ switchport mode access
+ switchport access vlan 120
+!
+interface GigabitEthernet0/1
+ description osk-dist-01 Te1/1/2
+ switchport mode trunk
+ switchport trunk allowed vlan 120,900
+!
+end

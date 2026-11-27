@@ -1,0 +1,9 @@
+ホスト名,I/F,接続先,種別,所属VLAN,備考
+kbe-acc-01,Gi0/1,pc-eigyo-01,アクセス,270,営業
+kbe-acc-01,Gi0/2,pc-eigyo-02,アクセス,270,営業
+kbe-acc-01,Gi0/24,kbe-core-01 Gi1/1,trunk,270・999,上り
+kbe-core-01,Gi1/1,kbe-acc-01 Gi0/24,TR,270・999,下り
+kbe-acc-02,Gi0/1,jinji11,アクセス,251,人事
+kbe-acc-02,Gi0/2,jinji12,AC,251,人事
+kbe-acc-02,Gi0/24,kbe-core-01 Gi1/2,trunk,251・999,上り
+kbe-core-01,Gi1/2,kbe-acc-02 Gi0/24,trunk,251・999,下り

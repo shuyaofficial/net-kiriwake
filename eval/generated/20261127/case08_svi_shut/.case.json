@@ -1,0 +1,19 @@
+{
+  "fault": "svi_shut",
+  "with_design": false,
+  "with_configs": true,
+  "id": "case08_svi_shut",
+  "symptom": "keiri01 と keiri02 が、GW 10.171.160.1 にも ping が通らない。pc-soumu-11 は平気。",
+  "expect": {
+    "device": [
+      "sdj-core-01"
+    ],
+    "layer": [
+      3
+    ],
+    "ifname": [
+      "vlan410"
+    ]
+  },
+  "site": "sdj"
+}

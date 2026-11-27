@@ -1,0 +1,19 @@
+{
+  "fault": "access_vlan",
+  "with_design": false,
+  "with_configs": true,
+  "id": "case00_access_vlan",
+  "symptom": "pc-jinji-01 だけつながらない。pc-jinji-02 は平気。",
+  "expect": {
+    "device": [
+      "fuk-acc-01"
+    ],
+    "layer": [
+      2
+    ],
+    "ifname": [
+      "gi0/1"
+    ]
+  },
+  "site": "fuk"
+}

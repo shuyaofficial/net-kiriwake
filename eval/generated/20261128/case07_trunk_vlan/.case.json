@@ -1,0 +1,36 @@
+{
+  "fault": "trunk_vlan",
+  "with_design": true,
+  "with_configs": true,
+  "layout": "csv_split",
+  "columns": {
+    "device": "収容機器",
+    "ifname": "ポート番号",
+    "peer": "接続機器",
+    "mode": "ポート区分",
+    "vlan": "VID",
+    "memo": "備考",
+    "sname": "用途",
+    "net": "セグメント",
+    "gw": "ゲートウェイ",
+    "host": "PC名",
+    "ip": "アドレス"
+  },
+  "port_style": "gi",
+  "id": "case07_trunk_vlan",
+  "symptom": "pc-dev-01 と pc-dev-02 がどちらもつながらない。keiri-pc-11 は平気。",
+  "expect": {
+    "device": [
+      "ngt-core-01",
+      "ngt-acc-01"
+    ],
+    "layer": [
+      2
+    ],
+    "ifname": [
+      "gi1/1",
+      "gi0/24"
+    ]
+  },
+  "site": "ngt"
+}

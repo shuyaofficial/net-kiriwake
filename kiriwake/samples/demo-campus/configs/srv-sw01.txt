@@ -1,0 +1,13 @@
+hostname srv-sw01
+!
+interface GigabitEthernet1/0/3
+ description fs01
+ switchport mode access
+ switchport access vlan 30
+!
+interface GigabitEthernet1/0/48
+ description core-sw01
+ switchport mode trunk
+ switchport trunk allowed vlan 20,99
+!
+end

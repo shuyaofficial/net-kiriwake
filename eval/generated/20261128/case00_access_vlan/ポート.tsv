@@ -1,0 +1,9 @@
+SW名	ポート	接続端末	タイプ	VLAN ID	メモ
+mts-acc-01	GigabitEthernet0/1	pc-eigyo-01	アクセス	350	営業
+mts-acc-01	GigabitEthernet0/2	pc-eigyo-02	AC	350	営業
+mts-acc-01	GigabitEthernet0/24	mts-core-01 GigabitEthernet1/1	trunk	350,999	上り
+mts-core-01	GigabitEthernet1/1	mts-acc-01 GigabitEthernet0/24	trunk	350,999	下り
+mts-acc-02	GigabitEthernet0/1	seizo11	access	341	製造
+mts-acc-02	GigabitEthernet0/2	seizo12	AC	341	製造
+mts-acc-02	GigabitEthernet0/24	mts-core-01 GigabitEthernet1/2	trunk	341,999	上り
+mts-core-01	GigabitEthernet1/2	mts-acc-02 GigabitEthernet0/24	トランク	341,999	下り

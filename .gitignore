@@ -1,0 +1,12 @@
+eval/work/
+__pycache__/
+*.pyc
+.DS_Store
+build/
+*.egg-info/
+design/mockups/*.log
+eval/results/*.json
+eval/netcheck/out/
+eval/work/
+eval/results/*.json
+eval/netcheck/out/

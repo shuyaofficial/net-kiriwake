@@ -1,0 +1,19 @@
+{
+  "fault": "svi_shut",
+  "with_design": false,
+  "with_configs": true,
+  "id": "case08_svi_shut",
+  "symptom": "jinji-pc-01 と jinji-pc-02 が、GW 10.93.240.254 にも ping が通らない。seizo11 は平気。",
+  "expect": {
+    "device": [
+      "hrs-core-01"
+    ],
+    "layer": [
+      3
+    ],
+    "ifname": [
+      "vlan490"
+    ]
+  },
+  "site": "hrs"
+}

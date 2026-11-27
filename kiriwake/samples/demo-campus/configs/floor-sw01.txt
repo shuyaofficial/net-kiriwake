@@ -1,0 +1,13 @@
+hostname floor-sw01
+!
+interface GigabitEthernet1/0/5
+ description pc-101
+ switchport mode access
+ switchport access vlan 10
+!
+interface GigabitEthernet1/0/48
+ description core-sw01
+ switchport mode trunk
+ switchport trunk allowed vlan 10,99
+!
+end

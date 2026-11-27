@@ -1,0 +1,22 @@
+{
+  "fault": "uplink_shut",
+  "with_design": false,
+  "with_configs": true,
+  "id": "case09_uplink_shut",
+  "symptom": "dev01 と dev02 が同時につながらなくなった。pc-soumu-11 は平気。",
+  "expect": {
+    "device": [
+      "ngt-acc-01",
+      "ngt-core-01"
+    ],
+    "layer": [
+      1,
+      2
+    ],
+    "ifname": [
+      "gi0/24",
+      "gi1/1"
+    ]
+  },
+  "site": "ngt"
+}

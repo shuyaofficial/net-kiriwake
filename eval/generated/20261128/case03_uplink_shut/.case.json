@@ -1,0 +1,37 @@
+{
+  "fault": "uplink_shut",
+  "with_design": true,
+  "with_configs": true,
+  "layout": "md_split",
+  "columns": {
+    "device": "収容SW",
+    "ifname": "I/F",
+    "peer": "接続機器",
+    "mode": "タイプ",
+    "vlan": "所属VLAN",
+    "memo": "備考",
+    "sname": "用途",
+    "net": "サブネット",
+    "gw": "ゲートウェイ",
+    "host": "ホスト",
+    "ip": "アドレス"
+  },
+  "port_style": "gi",
+  "id": "case03_uplink_shut",
+  "symptom": "eigyo01 と eigyo02 が同時につながらなくなった。seizo11 は平気。",
+  "expect": {
+    "device": [
+      "ngo-acc-01",
+      "ngo-core-01"
+    ],
+    "layer": [
+      1,
+      2
+    ],
+    "ifname": [
+      "gi0/24",
+      "gi1/1"
+    ]
+  },
+  "site": "ngo"
+}

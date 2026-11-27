@@ -1,0 +1,9 @@
+収容機器,ポート番号,接続機器,ポート区分,VID,備考
+ngt-acc-01,Gi0/1,pc-dev-01,アクセス,160,開発
+ngt-acc-01,Gi0/2,pc-dev-02,access,160,開発
+ngt-acc-01,Gi0/24,ngt-core-01 Gi1/1,トランク,"160,999",上り
+ngt-core-01,Gi1/1,ngt-acc-01 Gi0/24,trunk,"160,999",下り
+ngt-acc-02,Gi0/1,keiri-pc-11,アクセス,221,経理
+ngt-acc-02,Gi0/2,keiri-pc-12,access,221,経理
+ngt-acc-02,Gi0/24,ngt-core-01 Gi1/2,trunk,"221,999",上り
+ngt-core-01,Gi1/2,ngt-acc-02 Gi0/24,トランク,"221,999",下り

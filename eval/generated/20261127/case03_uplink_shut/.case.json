@@ -1,0 +1,37 @@
+{
+  "fault": "uplink_shut",
+  "with_design": true,
+  "with_configs": true,
+  "layout": "tsv_split",
+  "columns": {
+    "device": "SW名",
+    "ifname": "ポート",
+    "peer": "接続端末",
+    "mode": "ポート区分",
+    "vlan": "VLAN",
+    "memo": "用途",
+    "sname": "名前",
+    "net": "セグメント",
+    "gw": "ゲートウェイ",
+    "host": "ホスト",
+    "ip": "アドレス"
+  },
+  "port_style": "gig",
+  "id": "case03_uplink_shut",
+  "symptom": "pc-kikaku-01 と pc-kikaku-02 が同時につながらなくなった。jinji-pc-11 は平気。",
+  "expect": {
+    "device": [
+      "mts-acc-01",
+      "mts-core-01"
+    ],
+    "layer": [
+      1,
+      2
+    ],
+    "ifname": [
+      "gi0/24",
+      "gi1/1"
+    ]
+  },
+  "site": "mts"
+}

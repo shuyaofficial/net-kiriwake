@@ -1,0 +1,34 @@
+{
+  "fault": "access_vlan",
+  "with_design": true,
+  "with_configs": true,
+  "layout": "md_split",
+  "columns": {
+    "device": "スイッチ",
+    "ifname": "ポート",
+    "peer": "接続機器",
+    "mode": "モード",
+    "vlan": "所属VLAN",
+    "memo": "メモ",
+    "sname": "部署",
+    "net": "サブネット",
+    "gw": "ゲートウェイ",
+    "host": "端末名",
+    "ip": "アドレス"
+  },
+  "port_style": "full",
+  "id": "case06_access_vlan",
+  "symptom": "keiri-pc-01 だけつながらない。keiri-pc-02 は平気。",
+  "expect": {
+    "device": [
+      "fuk-acc-01"
+    ],
+    "layer": [
+      2
+    ],
+    "ifname": [
+      "gi0/1"
+    ]
+  },
+  "site": "fuk"
+}

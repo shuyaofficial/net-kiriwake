@@ -1,0 +1,35 @@
+{
+  "fault": "moved_design_only",
+  "with_design": true,
+  "with_configs": false,
+  "layout": "md_split",
+  "columns": {
+    "device": "ホスト名",
+    "ifname": "ポート",
+    "peer": "接続機器",
+    "mode": "種別",
+    "vlan": "所属VLAN",
+    "memo": "用途",
+    "sname": "名前",
+    "net": "ネットワーク",
+    "gw": "デフォルトGW",
+    "host": "ホスト",
+    "ip": "IPアドレス"
+  },
+  "port_style": "full",
+  "id": "case11_moved_design_only",
+  "symptom": "eigyo01 だけ、席を移してからつながらない。eigyo02 は平気。",
+  "expect": {
+    "device": [
+      "oym-acc-01"
+    ],
+    "layer": [
+      1,
+      2
+    ],
+    "ifname": [
+      "gi0/1"
+    ]
+  },
+  "site": "oym"
+}

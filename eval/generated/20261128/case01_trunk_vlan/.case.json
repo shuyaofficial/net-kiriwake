@@ -1,0 +1,36 @@
+{
+  "fault": "trunk_vlan",
+  "with_design": true,
+  "with_configs": true,
+  "layout": "one_md",
+  "columns": {
+    "device": "収容機器",
+    "ifname": "IF",
+    "peer": "接続端末",
+    "mode": "種別",
+    "vlan": "VID",
+    "memo": "備考",
+    "sname": "用途",
+    "net": "NW",
+    "gw": "デフォルトGW",
+    "host": "端末",
+    "ip": "IP"
+  },
+  "port_style": "gig",
+  "id": "case01_trunk_vlan",
+  "symptom": "pc-keiri-01 と pc-keiri-02 がどちらもつながらない。pc-kikaku-11 は平気。",
+  "expect": {
+    "device": [
+      "oym-core-01",
+      "oym-acc-01"
+    ],
+    "layer": [
+      2
+    ],
+    "ifname": [
+      "gi1/1",
+      "gi0/24"
+    ]
+  },
+  "site": "oym"
+}

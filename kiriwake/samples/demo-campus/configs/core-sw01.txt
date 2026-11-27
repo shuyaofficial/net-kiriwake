@@ -1,0 +1,22 @@
+hostname core-sw01
+!
+interface GigabitEthernet1/0/1
+ description floor-sw01
+ switchport mode trunk
+ switchport trunk allowed vlan 10,99
+!
+interface GigabitEthernet1/0/2
+ description srv-sw01
+ switchport mode trunk
+ switchport trunk allowed vlan 20,99
+!
+interface Vlan10
+ ip address 10.30.10.254 255.255.255.0
+!
+interface Vlan20
+ ip address 10.30.20.254 255.255.255.0
+!
+interface Vlan99
+ ip address 10.30.99.254 255.255.255.0
+!
+end

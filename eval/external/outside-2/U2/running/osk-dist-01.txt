@@ -1,0 +1,31 @@
+hostname osk-dist-01
+!
+ip routing
+!
+interface TenGigabitEthernet1/1/1
+ description osk-acc-a Gi0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 110,900
+!
+interface TenGigabitEthernet1/1/2
+ description osk-acc-b Gi0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 120,900
+!
+interface GigabitEthernet1/0/24
+ description osk-rt-01
+ no switchport
+ ip address 172.20.255.1 255.255.255.252
+!
+interface Vlan110
+ ip address 172.20.110.1 255.255.255.0
+!
+interface Vlan120
+ ip address 172.20.120.2 255.255.255.0
+!
+interface Vlan900
+ ip address 172.20.250.1 255.255.255.0
+!
+ip route 172.20.200.0 255.255.255.0 172.20.255.2
+!
+end

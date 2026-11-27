@@ -1,0 +1,19 @@
+{
+  "fault": "svi_shut",
+  "with_design": false,
+  "with_configs": true,
+  "id": "case02_svi_shut",
+  "symptom": "kikaku01 と kikaku02 が、GW 10.174.100.254 にも ping が通らない。pc-eigyo-11 は平気。",
+  "expect": {
+    "device": [
+      "ngt-core-01"
+    ],
+    "layer": [
+      3
+    ],
+    "ifname": [
+      "vlan350"
+    ]
+  },
+  "site": "ngt"
+}

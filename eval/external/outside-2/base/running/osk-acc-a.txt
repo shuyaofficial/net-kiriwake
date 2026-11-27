@@ -1,0 +1,18 @@
+hostname osk-acc-a
+!
+interface FastEthernet0/1
+ description eigyo-pc-01
+ switchport mode access
+ switchport access vlan 110
+!
+interface FastEthernet0/2
+ description eigyo-pc-02
+ switchport mode access
+ switchport access vlan 110
+!
+interface GigabitEthernet0/1
+ description osk-dist-01 Te1/1/1
+ switchport mode trunk
+ switchport trunk allowed vlan 110,900
+!
+end

@@ -1,0 +1,36 @@
+{
+  "fault": "trunk_vlan",
+  "with_design": true,
+  "with_configs": true,
+  "layout": "csv_split",
+  "columns": {
+    "device": "ホスト名",
+    "ifname": "ポート",
+    "peer": "接続先",
+    "mode": "タイプ",
+    "vlan": "VID",
+    "memo": "備考",
+    "sname": "用途",
+    "net": "NW",
+    "gw": "ゲートウェイ",
+    "host": "ホスト",
+    "ip": "アドレス"
+  },
+  "port_style": "g",
+  "id": "case01_trunk_vlan",
+  "symptom": "eigyo-pc-01 と eigyo-pc-02 がどちらもつながらない。keiri11 は平気。",
+  "expect": {
+    "device": [
+      "hrs-core-01",
+      "hrs-acc-01"
+    ],
+    "layer": [
+      2
+    ],
+    "ifname": [
+      "gi1/1",
+      "gi0/24"
+    ]
+  },
+  "site": "hrs"
+}

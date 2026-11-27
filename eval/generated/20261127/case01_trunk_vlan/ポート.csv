@@ -1,0 +1,9 @@
+ホスト名,ポート,接続先,タイプ,VID,備考
+hrs-acc-01,G0/1,eigyo-pc-01,access,200,営業
+hrs-acc-01,G0/2,eigyo-pc-02,アクセス,200,営業
+hrs-acc-01,G0/24,hrs-core-01 G1/1,TR,"200,999",上り
+hrs-core-01,G1/1,hrs-acc-01 G0/24,トランク,"200,999",下り
+hrs-acc-02,G0/1,keiri11,access,231,経理
+hrs-acc-02,G0/2,keiri12,access,231,経理
+hrs-acc-02,G0/24,hrs-core-01 G1/2,トランク,"231,999",上り
+hrs-core-01,G1/2,hrs-acc-02 G0/24,trunk,"231,999",下り

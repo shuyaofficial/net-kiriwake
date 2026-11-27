@@ -1,0 +1,37 @@
+{
+  "fault": "uplink_shut",
+  "with_design": true,
+  "with_configs": true,
+  "layout": "one_md",
+  "columns": {
+    "device": "機器",
+    "ifname": "ポート",
+    "peer": "相手先",
+    "mode": "モード",
+    "vlan": "所属VLAN",
+    "memo": "備考",
+    "sname": "用途",
+    "net": "サブネット",
+    "gw": "GW",
+    "host": "PC名",
+    "ip": "IP"
+  },
+  "port_style": "full",
+  "id": "case09_uplink_shut",
+  "symptom": "soumu-pc-01 と soumu-pc-02 が同時につながらなくなった。jinji11 は平気。",
+  "expect": {
+    "device": [
+      "mts-acc-01",
+      "mts-core-01"
+    ],
+    "layer": [
+      1,
+      2
+    ],
+    "ifname": [
+      "gi0/24",
+      "gi1/1"
+    ]
+  },
+  "site": "mts"
+}

@@ -1,0 +1,11 @@
+機器,ポート,接続先,VLAN,備考
+tky-ac-01,Gi0/1,soumu-pc-01,10,総務
+tky-ac-01,Gi0/2,soumu-pc-02,10,総務
+tky-ac-01,Gi0/4,prn-01,10,総務プリンタ
+tky-ac-01,Gi0/24,tky-l3-01 Gi0/1,trunk(10・99),上り
+tky-ac-02,Gi0/1,dev-pc-07,30,開発
+tky-ac-02,Gi0/2,dev-pc-08,30,開発
+tky-ac-02,Gi0/24,tky-l3-01 Gi0/2,trunk(30・99),上り
+tky-l3-01,Gi0/1,tky-ac-01 Gi0/24,trunk(10・99),1階
+tky-l3-01,Gi0/2,tky-ac-02 Gi0/24,trunk(30・99),2階
+tky-l3-01,Gi0/10,fw-01,routed,インターネット側 10.8.99.2/30

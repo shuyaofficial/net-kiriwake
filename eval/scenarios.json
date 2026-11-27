@@ -1,0 +1,223 @@
+{
+  "_note": "別の書き手が、道具の中身を見ずに作った架空の資料（eval/external/outside-1・outside-2）の筋書き。作り直す前の版の結果は、それぞれの README のとおり 2/5・0/5。",
+  "scenarios": [
+    {
+      "id": "X-T1",
+      "title": "プリンタのポートの VLAN（外から・両方）",
+      "fixture": "eval/external/outside-1/T1",
+      "include": [
+        "."
+      ],
+      "mutate": [],
+      "symptom": "総務のプリンタ prn-01 に印刷できない。同じフロアの総務の PC は普通に使えている。",
+      "expect": {
+        "device": [
+          "tky-ac-01"
+        ],
+        "layer": [
+          2
+        ],
+        "ifname": [
+          "gi0/4"
+        ]
+      }
+    },
+    {
+      "id": "X-T2",
+      "title": "トランクの両端の食い違い（外から・設定だけ）",
+      "fixture": "eval/external/outside-1/T2",
+      "include": [
+        "."
+      ],
+      "mutate": [],
+      "symptom": "2階の開発部の PC が全部つながらない。1階の総務は平気。",
+      "expect": {
+        "device": [
+          "tky-l3-01",
+          "tky-ac-02"
+        ],
+        "layer": [
+          2
+        ],
+        "ifname": [
+          "gi0/2",
+          "gi0/24"
+        ]
+      }
+    },
+    {
+      "id": "X-T3",
+      "title": "上りの口の shutdown（外から・設定だけ）",
+      "fixture": "eval/external/outside-1/T3",
+      "include": [
+        "."
+      ],
+      "mutate": [],
+      "symptom": "1階の総務の PC が全部、GW 10.8.10.254 にも ping が通らない。",
+      "expect": {
+        "device": [
+          "tky-ac-01"
+        ],
+        "layer": [
+          1,
+          2
+        ],
+        "ifname": [
+          "gi0/24"
+        ]
+      }
+    },
+    {
+      "id": "X-T4",
+      "title": "1台だけつながらない（外から・設計書だけ）",
+      "fixture": "eval/external/outside-1/T4",
+      "include": [
+        "."
+      ],
+      "mutate": [],
+      "symptom": "dev-pc-07 だけがつながらない。隣の席の dev-pc-08 は平気。",
+      "expect": {
+        "device": [
+          "tky-ac-02"
+        ],
+        "layer": [
+          1,
+          2
+        ],
+        "ifname": [
+          "gi0/1"
+        ]
+      }
+    },
+    {
+      "id": "X-T5",
+      "title": "既定経路の抜け（外から・両方）",
+      "fixture": "eval/external/outside-1/T5",
+      "include": [
+        "."
+      ],
+      "mutate": [],
+      "symptom": "社内どうしは通るが、全員インターネットに出られない。",
+      "expect": {
+        "device": [
+          "tky-l3-01"
+        ],
+        "layer": [
+          3
+        ],
+        "ifname": []
+      }
+    },
+    {
+      "id": "X2-U1",
+      "title": "トランク両端の食い違い（外から・2回目・設定だけ）",
+      "fixture": "eval/external/outside-2/U1",
+      "include": [
+        "."
+      ],
+      "mutate": [],
+      "symptom": "経理の keiri-pc-03 と keiri-pc-04 がどちらもつながらない。営業は平気。",
+      "expect": {
+        "device": [
+          "osk-acc-b",
+          "osk-dist-01"
+        ],
+        "layer": [
+          2
+        ],
+        "ifname": [
+          "gi0/1",
+          "te1/1/2"
+        ]
+      }
+    },
+    {
+      "id": "X2-U2",
+      "title": "SVI の IP が設計の GW と違う（外から・2回目・両方）",
+      "fixture": "eval/external/outside-2/U2",
+      "include": [
+        "."
+      ],
+      "mutate": [],
+      "symptom": "keiri-pc-03 から GW 172.20.120.1 に ping が通らない。keiri-pc-04 どうしは通る。",
+      "expect": {
+        "device": [
+          "osk-dist-01"
+        ],
+        "layer": [
+          3
+        ],
+        "ifname": [
+          "vlan120"
+        ]
+      }
+    },
+    {
+      "id": "X2-U3",
+      "title": "端末のポートの shutdown（外から・2回目・設定だけ）",
+      "fixture": "eval/external/outside-2/U3",
+      "include": [
+        "."
+      ],
+      "mutate": [],
+      "symptom": "keiri-pc-03 だけつながらない。keiri-pc-04 は平気。",
+      "expect": {
+        "device": [
+          "osk-acc-b"
+        ],
+        "layer": [
+          1,
+          2
+        ],
+        "ifname": [
+          "fa0/3"
+        ]
+      }
+    },
+    {
+      "id": "X2-U4",
+      "title": "同じスイッチの2台が同時に落ちた（外から・2回目・設計書だけ）",
+      "fixture": "eval/external/outside-2/U4",
+      "include": [
+        "."
+      ],
+      "mutate": [],
+      "symptom": "eigyo-pc-01 と eigyo-pc-02 がどちらも、GW にも届かない。経理は平気。",
+      "expect": {
+        "device": [
+          "osk-acc-a",
+          "osk-dist-01"
+        ],
+        "layer": [
+          1,
+          2,
+          3
+        ],
+        "ifname": [
+          "gi0/1",
+          "te1/1/1",
+          "vlan110"
+        ]
+      }
+    },
+    {
+      "id": "X2-U5",
+      "title": "宛先への経路の抜け（外から・2回目・両方）",
+      "fixture": "eval/external/outside-2/U5",
+      "include": [
+        "."
+      ],
+      "mutate": [],
+      "symptom": "eigyo-pc-01 から会計サーバ 172.20.200.10 に届かない。GW 172.20.110.1 には ping が通る。",
+      "expect": {
+        "device": [
+          "osk-dist-01"
+        ],
+        "layer": [
+          3
+        ],
+        "ifname": []
+      }
+    }
+  ]
+}

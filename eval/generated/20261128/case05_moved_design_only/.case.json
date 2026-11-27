@@ -1,0 +1,35 @@
+{
+  "fault": "moved_design_only",
+  "with_design": true,
+  "with_configs": false,
+  "layout": "md_split",
+  "columns": {
+    "device": "装置",
+    "ifname": "ポート",
+    "peer": "接続端末",
+    "mode": "ポート区分",
+    "vlan": "VID",
+    "memo": "用途",
+    "sname": "名前",
+    "net": "セグメント",
+    "gw": "GW",
+    "host": "ホスト",
+    "ip": "アドレス"
+  },
+  "port_style": "gi",
+  "id": "case05_moved_design_only",
+  "symptom": "keiri01 だけ、席を移してからつながらない。keiri02 は平気。",
+  "expect": {
+    "device": [
+      "tkm-acc-01"
+    ],
+    "layer": [
+      1,
+      2
+    ],
+    "ifname": [
+      "gi0/1"
+    ]
+  },
+  "site": "tkm"
+}

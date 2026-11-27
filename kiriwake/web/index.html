@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>切り分け — net-kiriwake</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="7" r="4"/><circle cx="7" cy="25" r="4"/><circle cx="25" cy="25" r="4"/><path d="M14 10.5 9 21.5M18 10.5l5 11M11 25h10"/></svg>
+    <div>
+      <h1>切り分け</h1>
+      <p class="sub">症状と設計資料から、まず調べることを出す</p>
+    </div>
+  </div>
+  <button id="privacy" class="pill safe" type="button" aria-describedby="privacy-what">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 3 5v5c0 4 3 7 7 8 4-1 7-4 7-8V5z"/></svg>
+    <span id="privacy-label">外へ送らない</span>
+  </button>
+</header>
+<p id="privacy-what" class="privacy-what"></p>
+
+<main class="grid">
+  <section class="panel input" aria-labelledby="h-in">
+    <h2 id="h-in">症状</h2>
+    <p class="hint">何が・どこからどこへ・いつから。確かめたこと（GW への ping など）も書くと絞れます。</p>
+    <textarea id="symptom" rows="6" placeholder="例: 営業部の PC から GW へは ping が通るが、ファイルサーバに届かない。昨日サーバ側で作業があった。"></textarea>
+
+    <h2 class="mt">資料のフォルダ</h2>
+    <div class="folder">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h6l2 2h8v9H2z"/></svg>
+      <input id="folder" type="text" spellcheck="false" placeholder="~/案件/設計書" aria-label="資料のフォルダのパス">
+    </div>
+    <div class="row">
+      <button id="use-sample" type="button" class="ghost">架空の資料で試す</button>
+      <label class="check"><input id="images" type="checkbox" checked> 画像も読む（手元のモデル）</label>
+    </div>
+
+    <h2 class="mt">判断の係</h2>
+    <div class="modes" role="radiogroup" aria-label="判断の係">
+      <label><input type="radio" name="judge" value="local" checked><span>手元のモデル</span><small>clef-flash（Ollama）。外へ出ない</small></label>
+      <label><input type="radio" name="judge" value="off"><span>規則だけ</span><small>モデルを使わない。外へ出ない</small></label>
+      <label class="api"><input type="radio" name="judge" value="jev"><span>API: Jev</span><small>仮名化した要約を外へ送る</small></label>
+    </div>
+    <div id="consent" class="consent" hidden>
+      <p>API モードでは、機器名と IP を記号に置き換えた要約が外部の API に送られます。資料の本文とファイル名は送りません。お客様の資料では使わないでください。</p>
+      <button id="preview" type="button" class="ghost">送る中身を全文見る（先に見てください）</button>
+      <label class="check"><input id="allow" type="checkbox" disabled> 見た中身を送ることを許可する</label>
+      <pre id="preview-body" hidden></pre>
+    </div>
+
+    <button id="run" type="button" class="primary">切り分ける</button>
+
+    <h2 class="mt">読んだ資料 <span id="doc-count" class="count"></span></h2>
+    <ul id="docs" class="docs"></ul>
+    <figure id="figure" hidden><img id="diagram" alt="資料の中の構成図"><figcaption id="figcap"></figcaption></figure>
+  </section>
+
+  <section class="panel results" aria-labelledby="h-out" aria-live="polite">
+    <p id="read-warn" class="read-warn" role="alert" hidden></p>
+    <h2 id="h-out">まず調べること</h2>
+    <p id="path" class="hint">症状と資料を入れて「切り分ける」を押してください。</p>
+    <p id="guess-note" class="guess-note" hidden>根拠になる食い違いは資料から見つかりませんでした。下の順位は定番の手順からの推測です。</p>
+    <ol id="cards" class="cards"></ol>
+    <details id="facts-box" class="facts" hidden>
+      <summary>資料から見つけた食い違い <span id="fact-count" class="count"></span></summary>
+      <ul id="facts"></ul>
+    </details>
+    <details id="read-box" class="facts">
+      <summary>資料をこう読みました <span id="read-count" class="count"></span></summary>
+      <p class="hint">列の役割が違っていたら選び直して「この対応で読み直す」を押してください。直した対応はこのフォルダについて覚えます（PC の中だけ）。</p>
+      <div id="read-tables"></div>
+    </details>
+    <ul id="notes" class="notes"></ul>
+    <details id="sent-box" class="facts" hidden><summary>外へ送った中身（全文）</summary><pre id="sent-body" class="cmd"></pre></details>
+  </section>
+
+  <aside class="panel questions" aria-labelledby="h-q">
+    <h2 id="h-q">次に聞きたいこと</h2>
+    <p class="hint">押すと症状の欄に質問が入ります。答えを書いて、もう一度切り分けてください。</p>
+    <ul id="qs" class="qs"></ul>
+  </aside>
+</main>
+<footer class="foot">net-kiriwake <span id="ver"></span> ・ この画面は 127.0.0.1 だけで動いています<br>今の実力: 資料の書き方に弱いので、「資料をこう読みました」を必ず確かめてから使ってください。中身を見ていない人の架空資料では直す前 2/5・0/5、作り直した後の自動生成の取り置きは 1位 10/12。現場の本物の資料ではまだ試していません。</footer>
+<script src="/app.js"></script>
+</body>
+</html>

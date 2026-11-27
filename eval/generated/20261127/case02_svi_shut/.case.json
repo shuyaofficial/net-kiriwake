@@ -1,0 +1,34 @@
+{
+  "fault": "svi_shut",
+  "with_design": true,
+  "with_configs": true,
+  "layout": "one_md",
+  "columns": {
+    "device": "スイッチ",
+    "ifname": "インターフェース",
+    "peer": "接続端末",
+    "mode": "モード",
+    "vlan": "所属VLAN",
+    "memo": "備考",
+    "sname": "名前",
+    "net": "ネットワーク",
+    "gw": "GW",
+    "host": "ホスト",
+    "ip": "IPアドレス"
+  },
+  "port_style": "gig",
+  "id": "case02_svi_shut",
+  "symptom": "seizo01 と seizo02 が、GW 10.150.180.254 にも ping が通らない。keiri11 は平気。",
+  "expect": {
+    "device": [
+      "mts-core-01"
+    ],
+    "layer": [
+      3
+    ],
+    "ifname": [
+      "vlan430"
+    ]
+  },
+  "site": "mts"
+}

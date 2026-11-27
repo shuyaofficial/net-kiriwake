@@ -1,0 +1,9 @@
+SW名	IF	接続先	タイプ	VLAN-No	用途
+fuk-acc-01	GigabitEthernet0/1	keiri01	access	220	経理
+fuk-acc-01	GigabitEthernet0/2	keiri02	アクセス	220	経理
+fuk-acc-01	GigabitEthernet0/24	fuk-core-01 GigabitEthernet1/1	トランク	220,999	上り
+fuk-core-01	GigabitEthernet1/1	fuk-acc-01 GigabitEthernet0/24	trunk	220,999	下り
+fuk-acc-02	GigabitEthernet0/1	jinji-pc-11	アクセス	211	人事
+fuk-acc-02	GigabitEthernet0/2	jinji-pc-12	アクセス	211	人事
+fuk-acc-02	GigabitEthernet0/24	fuk-core-01 GigabitEthernet1/2	trunk	211,999	上り
+fuk-core-01	GigabitEthernet1/2	fuk-acc-02 GigabitEthernet0/24	trunk	211,999	下り

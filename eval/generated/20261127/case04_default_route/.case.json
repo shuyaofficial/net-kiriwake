@@ -1,0 +1,32 @@
+{
+  "fault": "default_route",
+  "with_design": true,
+  "with_configs": true,
+  "layout": "md_split",
+  "columns": {
+    "device": "装置",
+    "ifname": "ポート",
+    "peer": "つなぐ相手",
+    "mode": "ポート区分",
+    "vlan": "VLAN ID",
+    "memo": "備考",
+    "sname": "用途",
+    "net": "セグメント",
+    "gw": "デフォルトGW",
+    "host": "PC名",
+    "ip": "IPアドレス"
+  },
+  "port_style": "full",
+  "id": "case04_default_route",
+  "symptom": "社内どうしは通るが、全員インターネットに出られない。",
+  "expect": {
+    "device": [
+      "oym-core-01"
+    ],
+    "layer": [
+      3
+    ],
+    "ifname": []
+  },
+  "site": "oym"
+}

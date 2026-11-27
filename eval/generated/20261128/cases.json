@@ -1,0 +1,388 @@
+[
+  {
+    "fault": "access_vlan",
+    "with_design": true,
+    "with_configs": true,
+    "layout": "tsv_split",
+    "columns": {
+      "device": "SW名",
+      "ifname": "ポート",
+      "peer": "接続端末",
+      "mode": "タイプ",
+      "vlan": "VLAN ID",
+      "memo": "メモ",
+      "sname": "用途",
+      "net": "サブネット",
+      "gw": "ゲートウェイ",
+      "host": "ホスト",
+      "ip": "アドレス"
+    },
+    "port_style": "full",
+    "id": "case00_access_vlan",
+    "symptom": "pc-eigyo-01 だけつながらない。pc-eigyo-02 は平気。",
+    "expect": {
+      "device": [
+        "mts-acc-01"
+      ],
+      "layer": [
+        2
+      ],
+      "ifname": [
+        "gi0/1"
+      ]
+    },
+    "site": "mts"
+  },
+  {
+    "fault": "trunk_vlan",
+    "with_design": true,
+    "with_configs": true,
+    "layout": "one_md",
+    "columns": {
+      "device": "収容機器",
+      "ifname": "IF",
+      "peer": "接続端末",
+      "mode": "種別",
+      "vlan": "VID",
+      "memo": "備考",
+      "sname": "用途",
+      "net": "NW",
+      "gw": "デフォルトGW",
+      "host": "端末",
+      "ip": "IP"
+    },
+    "port_style": "gig",
+    "id": "case01_trunk_vlan",
+    "symptom": "pc-keiri-01 と pc-keiri-02 がどちらもつながらない。pc-kikaku-11 は平気。",
+    "expect": {
+      "device": [
+        "oym-core-01",
+        "oym-acc-01"
+      ],
+      "layer": [
+        2
+      ],
+      "ifname": [
+        "gi1/1",
+        "gi0/24"
+      ]
+    },
+    "site": "oym"
+  },
+  {
+    "fault": "svi_shut",
+    "with_design": false,
+    "with_configs": true,
+    "id": "case02_svi_shut",
+    "symptom": "kikaku01 と kikaku02 が、GW 10.174.100.254 にも ping が通らない。pc-eigyo-11 は平気。",
+    "expect": {
+      "device": [
+        "ngt-core-01"
+      ],
+      "layer": [
+        3
+      ],
+      "ifname": [
+        "vlan350"
+      ]
+    },
+    "site": "ngt"
+  },
+  {
+    "fault": "uplink_shut",
+    "with_design": true,
+    "with_configs": true,
+    "layout": "md_split",
+    "columns": {
+      "device": "収容SW",
+      "ifname": "I/F",
+      "peer": "接続機器",
+      "mode": "タイプ",
+      "vlan": "所属VLAN",
+      "memo": "備考",
+      "sname": "用途",
+      "net": "サブネット",
+      "gw": "ゲートウェイ",
+      "host": "ホスト",
+      "ip": "アドレス"
+    },
+    "port_style": "gi",
+    "id": "case03_uplink_shut",
+    "symptom": "eigyo01 と eigyo02 が同時につながらなくなった。seizo11 は平気。",
+    "expect": {
+      "device": [
+        "ngo-acc-01",
+        "ngo-core-01"
+      ],
+      "layer": [
+        1,
+        2
+      ],
+      "ifname": [
+        "gi0/24",
+        "gi1/1"
+      ]
+    },
+    "site": "ngo"
+  },
+  {
+    "fault": "default_route",
+    "with_design": true,
+    "with_configs": true,
+    "layout": "md_split",
+    "columns": {
+      "device": "装置",
+      "ifname": "IF名",
+      "peer": "接続先",
+      "mode": "モード",
+      "vlan": "VLAN",
+      "memo": "備考",
+      "sname": "区分",
+      "net": "ネットワーク",
+      "gw": "GW",
+      "host": "ホスト",
+      "ip": "IP"
+    },
+    "port_style": "gig",
+    "id": "case04_default_route",
+    "symptom": "社内どうしは通るが、全員インターネットに出られない。",
+    "expect": {
+      "device": [
+        "mts-core-01"
+      ],
+      "layer": [
+        3
+      ],
+      "ifname": []
+    },
+    "site": "mts"
+  },
+  {
+    "fault": "moved_design_only",
+    "with_design": true,
+    "with_configs": false,
+    "layout": "md_split",
+    "columns": {
+      "device": "装置",
+      "ifname": "ポート",
+      "peer": "接続端末",
+      "mode": "ポート区分",
+      "vlan": "VID",
+      "memo": "用途",
+      "sname": "名前",
+      "net": "セグメント",
+      "gw": "GW",
+      "host": "ホスト",
+      "ip": "アドレス"
+    },
+    "port_style": "gi",
+    "id": "case05_moved_design_only",
+    "symptom": "keiri01 だけ、席を移してからつながらない。keiri02 は平気。",
+    "expect": {
+      "device": [
+        "tkm-acc-01"
+      ],
+      "layer": [
+        1,
+        2
+      ],
+      "ifname": [
+        "gi0/1"
+      ]
+    },
+    "site": "tkm"
+  },
+  {
+    "fault": "access_vlan",
+    "with_design": true,
+    "with_configs": true,
+    "layout": "tsv_split",
+    "columns": {
+      "device": "ホスト名",
+      "ifname": "IF名",
+      "peer": "つなぐ相手",
+      "mode": "ポート区分",
+      "vlan": "VLAN-No",
+      "memo": "用途",
+      "sname": "部署",
+      "net": "セグメント",
+      "gw": "ゲートウェイ",
+      "host": "端末名",
+      "ip": "アドレス"
+    },
+    "port_style": "g",
+    "id": "case06_access_vlan",
+    "symptom": "kikaku-pc-01 だけつながらない。kikaku-pc-02 は平気。",
+    "expect": {
+      "device": [
+        "mts-acc-01"
+      ],
+      "layer": [
+        2
+      ],
+      "ifname": [
+        "gi0/1"
+      ]
+    },
+    "site": "mts"
+  },
+  {
+    "fault": "trunk_vlan",
+    "with_design": true,
+    "with_configs": true,
+    "layout": "csv_split",
+    "columns": {
+      "device": "収容機器",
+      "ifname": "ポート番号",
+      "peer": "接続機器",
+      "mode": "ポート区分",
+      "vlan": "VID",
+      "memo": "備考",
+      "sname": "用途",
+      "net": "セグメント",
+      "gw": "ゲートウェイ",
+      "host": "PC名",
+      "ip": "アドレス"
+    },
+    "port_style": "gi",
+    "id": "case07_trunk_vlan",
+    "symptom": "pc-dev-01 と pc-dev-02 がどちらもつながらない。keiri-pc-11 は平気。",
+    "expect": {
+      "device": [
+        "ngt-core-01",
+        "ngt-acc-01"
+      ],
+      "layer": [
+        2
+      ],
+      "ifname": [
+        "gi1/1",
+        "gi0/24"
+      ]
+    },
+    "site": "ngt"
+  },
+  {
+    "fault": "svi_shut",
+    "with_design": false,
+    "with_configs": true,
+    "id": "case08_svi_shut",
+    "symptom": "jinji-pc-01 と jinji-pc-02 が、GW 10.93.240.254 にも ping が通らない。seizo11 は平気。",
+    "expect": {
+      "device": [
+        "hrs-core-01"
+      ],
+      "layer": [
+        3
+      ],
+      "ifname": [
+        "vlan490"
+      ]
+    },
+    "site": "hrs"
+  },
+  {
+    "fault": "uplink_shut",
+    "with_design": true,
+    "with_configs": true,
+    "layout": "one_md",
+    "columns": {
+      "device": "機器",
+      "ifname": "ポート",
+      "peer": "相手先",
+      "mode": "モード",
+      "vlan": "所属VLAN",
+      "memo": "備考",
+      "sname": "用途",
+      "net": "サブネット",
+      "gw": "GW",
+      "host": "PC名",
+      "ip": "IP"
+    },
+    "port_style": "full",
+    "id": "case09_uplink_shut",
+    "symptom": "soumu-pc-01 と soumu-pc-02 が同時につながらなくなった。jinji11 は平気。",
+    "expect": {
+      "device": [
+        "mts-acc-01",
+        "mts-core-01"
+      ],
+      "layer": [
+        1,
+        2
+      ],
+      "ifname": [
+        "gi0/24",
+        "gi1/1"
+      ]
+    },
+    "site": "mts"
+  },
+  {
+    "fault": "default_route",
+    "with_design": true,
+    "with_configs": true,
+    "layout": "one_md",
+    "columns": {
+      "device": "スイッチ",
+      "ifname": "I/F",
+      "peer": "相手先",
+      "mode": "ポート区分",
+      "vlan": "所属VLAN",
+      "memo": "用途",
+      "sname": "区分",
+      "net": "サブネット",
+      "gw": "GW",
+      "host": "PC名",
+      "ip": "IPアドレス"
+    },
+    "port_style": "gi",
+    "id": "case10_default_route",
+    "symptom": "社内どうしは通るが、全員インターネットに出られない。",
+    "expect": {
+      "device": [
+        "mts-core-01"
+      ],
+      "layer": [
+        3
+      ],
+      "ifname": []
+    },
+    "site": "mts"
+  },
+  {
+    "fault": "moved_design_only",
+    "with_design": true,
+    "with_configs": false,
+    "layout": "tsv_split",
+    "columns": {
+      "device": "SW名",
+      "ifname": "IF",
+      "peer": "接続先",
+      "mode": "タイプ",
+      "vlan": "VLAN-No",
+      "memo": "用途",
+      "sname": "名前",
+      "net": "NW",
+      "gw": "デフォルトGW",
+      "host": "PC名",
+      "ip": "アドレス"
+    },
+    "port_style": "full",
+    "id": "case11_moved_design_only",
+    "symptom": "keiri01 だけ、席を移してからつながらない。keiri02 は平気。",
+    "expect": {
+      "device": [
+        "fuk-acc-01"
+      ],
+      "layer": [
+        1,
+        2
+      ],
+      "ifname": [
+        "gi0/1"
+      ]
+    },
+    "site": "fuk"
+  }
+]
