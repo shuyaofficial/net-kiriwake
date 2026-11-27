@@ -9,7 +9,7 @@ import json
 import os
 
 from . import judge as judge_mod
-from . import loader, model, triage, vision
+from . import loader, model, topology, triage, vision
 
 ROLES_DIR = Path(os.environ.get("KIRIWAKE_CACHE", Path.home() / ".cache" / "net-kiriwake")) / "roles"
 
@@ -87,8 +87,34 @@ def analyze(folder: str, symptom: str, judge: str = "off", allow_send: bool = Fa
     if extra:
         notes.append("構成図の画像にあって表に無い名前: %s（画像の読み違いの可能性もある）" % ", ".join(extra[:10]))
     res["reading"] = reading_summary(inv)
+    res["topology"] = topology.build(inv)
     res["notes"] = notes + ([res["judge"]["note"]] if res["judge"].get("note") else [])
     return res
+
+
+def read_only(folder: str, images: bool = True) -> Dict[str, Any]:
+    """症状の前に「資料をこう読みました」と構成図だけを返す（画面の②の段）。"""
+    base = resolve_folder(folder)
+    docs = loader.load_folder(str(base))
+    img_docs, note = vision.read_images(loader.image_paths(str(base), docs), base, enabled=images)
+    llm = None
+    if os.environ.get("KIRIWAKE_TABLE_LLM", "1") != "0" and judge_mod.is_loopback(judge_mod.OLLAMA):
+        m = vision.find_model()
+        llm = (judge_mod.OLLAMA, m) if m else None
+    model._OVERRIDES.clear()
+    model._OVERRIDES.update({"roles": load_role_overrides(str(base)), "llm": llm})
+    inv = model.build(docs + img_docs)
+    examples = []
+    hs = [h for h in inv.hosts if h.device]
+    if hs:
+        examples.append("%s だけつながらない。%s は平気。" % (hs[0].name, hs[1].name) if len(hs) > 1 else "%s だけつながらない。" % hs[0].name)
+        sg = inv.segment_for_vlan(hs[0].vlan) if hs[0].vlan else None
+        if sg and sg.gateway:
+            examples.append("%s から GW %s に ping が通らない。" % (hs[0].name, sg.gateway))
+    examples.append("社内どうしは通るが、全員インターネットに出られない。")
+    return {"folder": SAMPLE_TOKEN if folder.strip() == SAMPLE_TOKEN else str(base), "reading": reading_summary(inv),
+            "topology": topology.build(inv), "hosts": [h.name for h in inv.hosts][:30], "examples": examples,
+            "docs": {"count": len(docs), "by_kind": loader.summary(docs)}, "notes": [note] if note else []}
 
 
 def render_text(res: Dict[str, Any], top: int = 3) -> str:

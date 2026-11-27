@@ -76,6 +76,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(res)
             except Exception as e:
                 return self._json({"error": str(e)}, 400)
+        if u.path == "/api/read":
+            try:
+                return self._json(engine.read_only(body.get("folder", ""), images=bool(body.get("images", True))))
+            except Exception as e:
+                return self._json({"error": str(e)}, 400)
         if u.path == "/api/roles":
             # 人が直した列の対応を、フォルダごとに覚える（~/.cache の中。資料のフォルダには書かない）
             try:
